@@ -527,10 +527,24 @@ get_caption_adjustment <- function(data){
 
 
 # Define colours used
+#
+# PROJECT OVERRIDE: the toolkit enforces one semantic colour code for every
+# figure, regardless of the requested palette name:
+#   Low = green, Some concerns = yellow, High = red, Critical = dark red.
+# "colourblind" is kept as a backwards-compatible alias but resolves to the
+# same standard colours.  The traffic-light symbols (+, -, X) still provide a
+# non-colour cue for accessibility.
+ROB_LOW_COLOUR <- "#02C100"
+ROB_CONCERNS_COLOUR <- "#E2DF07"
+ROB_HIGH_COLOUR <- "#BF0000"
+ROB_CRITICAL_COLOUR <- "#820000"
+ROB_NI_COLOUR <- "#4EA1F7"
+ROB_NA_COLOUR <- "#cccccc"
+
 get_colour <- function(tool, colour) {
   rob_colours <- c()
 
-  rob_colours$na_colour <- "#cccccc"
+  rob_colours$na_colour <- ROB_NA_COLOUR
 
   if (tool == "ROB2" || tool == "ROB2-Cluster" || tool == "QUADAS-2") {
     if (length(colour) > 1) {
@@ -539,18 +553,10 @@ get_colour <- function(tool, colour) {
       rob_colours$high_colour <- colour[c(3)]
       rob_colours$ni_colour <- colour[c(4)]
     } else {
-      if (colour == "colourblind") {
-        rob_colours$low_colour <- "#fed98e"
-        rob_colours$concerns_colour <- "#fe9929"
-        rob_colours$high_colour <- "#d95f0e"
-        rob_colours$ni_colour <- "#ffffff"
-      }
-      if (colour == "cochrane") {
-        rob_colours$low_colour <- "#02C100"
-        rob_colours$concerns_colour <- "#E2DF07"
-        rob_colours$high_colour <- "#BF0000"
-        rob_colours$ni_colour <- "#4EA1F7"
-      }
+      rob_colours$low_colour <- ROB_LOW_COLOUR
+      rob_colours$concerns_colour <- ROB_CONCERNS_COLOUR
+      rob_colours$high_colour <- ROB_HIGH_COLOUR
+      rob_colours$ni_colour <- ROB_NI_COLOUR
     }
   } else {
     if (length(colour) > 1) {
@@ -560,20 +566,11 @@ get_colour <- function(tool, colour) {
       rob_colours$critical_colour <- colour[c(4)]
       rob_colours$ni_colour <- colour[c(5)]
     } else {
-      if (colour == "colourblind") {
-        rob_colours$low_colour <- "#fed98e"
-        rob_colours$concerns_colour <- "#fe9929"
-        rob_colours$high_colour <- "#d95f0e"
-        rob_colours$critical_colour <- "#993404"
-        rob_colours$ni_colour <- "#ffffff"
-      }
-      if (colour == "cochrane") {
-        rob_colours$low_colour <- "#02C100"
-        rob_colours$concerns_colour <- "#E2DF07"
-        rob_colours$high_colour <- "#BF0000"
-        rob_colours$critical_colour <- "#820000"
-        rob_colours$ni_colour <- "#4EA1F7"
-      }
+      rob_colours$low_colour <- ROB_LOW_COLOUR
+      rob_colours$concerns_colour <- ROB_CONCERNS_COLOUR
+      rob_colours$high_colour <- ROB_HIGH_COLOUR
+      rob_colours$critical_colour <- ROB_CRITICAL_COLOUR
+      rob_colours$ni_colour <- ROB_NI_COLOUR
     }
   }
 

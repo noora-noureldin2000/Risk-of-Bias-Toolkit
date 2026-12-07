@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Optional
 
 from config import settings
+from rob_toolkit.export.colours import normalize_palette
 from rob_toolkit.utils.helpers import logger
 
 
@@ -36,6 +37,10 @@ def generate_robvis_figures(
     csv_path = Path(csv_path)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
+
+    # Enforce the project-wide semantic colour code (green = low,
+    # yellow = some concerns, red = high) for every figure.
+    palette = normalize_palette(palette)
 
     rscript = find_rscript()
     if not rscript:

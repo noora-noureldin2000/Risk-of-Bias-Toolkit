@@ -101,11 +101,13 @@ def index() -> str:
           </select>
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1">robvis Palette</label>
-          <select name="palette" class="w-full rounded-lg border border-slate-300 p-2 text-sm">
-            <option value="cochrane">Cochrane Standard</option>
-            <option value="colourblind">Colourblind Friendly</option>
-          </select>
+          <label class="block text-sm font-semibold mb-1">robvis Colour Code</label>
+          <p class="w-full rounded-lg border border-slate-200 bg-slate-50 p-2 text-sm text-slate-600">
+            <span class="font-semibold text-green-700">Green</span> = low &nbsp;&middot;&nbsp;
+            <span class="font-semibold text-yellow-600">Yellow</span> = some concerns &nbsp;&middot;&nbsp;
+            <span class="font-semibold text-red-700">Red</span> = high
+          </p>
+          <input type="hidden" name="palette" value="cochrane" />
         </div>
       </div>
 

@@ -5,7 +5,7 @@
 Built by combining:
 - **Thorough PDF Ingestion & Grounding** (from `DataExtractor_Noora`): Docling + `TesseractOcrOptions` + table structure parsing + `pdf-inspector`/PyMuPDF per-page mapping + 300-DPI scanned-page OCR + figure OCR + heading-aware overlapping chunking so **not a single line** of a study PDF is missed.
 - **Structured Framework & Dual-Reviewer Architecture** (from [`rob-luke/risk-of-bias`](https://github.com/rob-luke/risk-of-bias)): Hierarchical `Framework -> Domain -> Question -> ReasonedResponseWithEvidence`, human-in-the-loop review, inter-assessor comparison & agreement plots.
-- **Publication-Quality R Diagrams** (from [`mcguinlu/robvis`](https://github.com/mcguinlu/robvis)): Native R `rob_traffic_light()` and `rob_summary()` plots in Cochrane or colourblind-friendly palettes.
+- **Publication-Quality R Diagrams** (from [`mcguinlu/robvis`](https://github.com/mcguinlu/robvis)): Native R `rob_traffic_light()` and `rob_summary()` plots using the fixed project colour code — **green = low risk, yellow = some concerns, red = high risk** — applied automatically to every figure.
 
 ---
 
@@ -55,10 +55,12 @@ python main.py web
 ### Generate R `robvis` Diagrams Directly
 
 ```bash
-python main.py plot output/results/studies_robvis.csv --tool ROB2 --palette colourblind
+python main.py plot output/results/studies_robvis.csv --tool ROB2 --palette cochrane
 ```
 
 Requires R (`Rscript`) with `ggplot2`, `tidyr`, `scales`, `dplyr`, `stringr`, `magrittr`, and `purrr`. The `mcguinlu/robvis` R plotting engine is vendored in `r_vis/robvis/`.
+
+> The risk-of-bias colour code is fixed in the core plotting logic: **green = low risk**, **yellow = some concerns**, **red = high risk**. The `--palette` option is retained for backwards compatibility, but every named palette is normalised to this code.
 
 ---
 
